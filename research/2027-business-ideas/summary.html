@@ -1,0 +1,443 @@
+<title>Карта бизнесов 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: investment-committee brief — context strip, then tiered idea dossiers, read top to bottom */
+:root{
+  --bg:#F4F6F5; --surface:#FFFFFF; --ink:#13201D; --muted:#5A6965; --line:#D9E0DD;
+  --accent:#0E6B5E; --accent-soft:#E1EFEC;
+  --ok:#2F7D4A; --warn:#A86A12; --risk:#B23A2E; --warn-soft:#F6ECDC; --risk-soft:#F7E3E0;
+  --f-display:"Unbounded","Onest",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1614; --surface:#16201D; --ink:#E4ECE9; --muted:#97A7A2; --line:#2A3834;
+  --accent:#4FC2AE; --accent-soft:#16332D;
+  --ok:#6CC08A; --warn:#E0A54A; --risk:#EE7E70; --warn-soft:#2E2414; --risk-soft:#33201D;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1614; --surface:#16201D; --ink:#E4ECE9; --muted:#97A7A2; --line:#2A3834;
+  --accent:#4FC2AE; --accent-soft:#16332D;
+  --ok:#6CC08A; --warn:#E0A54A; --risk:#EE7E70; --warn-soft:#2E2414; --risk-soft:#33201D;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,4.4vw,3rem);font-weight:700;line-height:1.1}
+h2{font-size:1.35rem;font-weight:700}
+h3{font-size:1.08rem;font-weight:500;line-height:1.3}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-block:48px 28px;display:grid;gap:16px;border-bottom:1px solid var(--line)}
+header.top .lede{max-width:68ch;color:var(--muted);font-size:1.05rem}
+
+section{padding-block:36px 8px;display:grid;gap:18px}
+.sec-head{display:grid;gap:6px;max-width:72ch}
+.sec-head p{color:var(--muted)}
+
+/* context strip */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:6px;align-content:start}
+.fact .v{font-family:var(--f-mono);font-size:1.35rem;font-weight:600;font-variant-numeric:tabular-nums}
+.fact .k{font-size:.92rem}
+.fact .src{font-size:.78rem;color:var(--muted)}
+.thesis{background:var(--accent-soft);border-radius:10px;padding:18px 20px;display:grid;gap:8px}
+.thesis strong{font-family:var(--f-display);font-weight:500}
+.thesis ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
+
+/* pick */
+.pick{border:2px solid var(--accent);border-radius:12px;padding:22px;display:grid;gap:12px;background:var(--surface)}
+.pick h2{color:var(--accent)}
+.pick ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
+
+/* filter */
+.filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filter span{font-size:.85rem;color:var(--muted);margin-right:4px}
+.chip{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* idea cards */
+.ideas{display:grid;gap:14px}
+.idea{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:14px}
+.idea-head{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start}
+.rank{font-family:var(--f-mono);font-size:1.5rem;font-weight:600;color:var(--accent);line-height:1}
+.idea-head .sum{color:var(--muted);margin-top:6px;max-width:70ch}
+.conv{display:grid;gap:4px;justify-items:end;text-align:right}
+.dots{display:flex;gap:4px}
+.dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--accent)}
+.dot.on{background:var(--accent)}
+.conv small{font-size:.74rem;color:var(--muted);white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.78rem;font-family:var(--f-mono);border-radius:6px;padding:3px 8px;background:var(--bg);border:1px solid var(--line)}
+.tag.cap{border-color:transparent;background:var(--accent-soft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.grid2>div{min-width:0;display:grid;gap:6px;align-content:start}
+.lbl{font-size:.74rem;font-family:var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.grid2 ul{margin:0;padding-left:1.05em;display:grid;gap:4px}
+.grid2 p,.grid2 li{font-size:.95rem}
+.risk{background:var(--risk-soft);border-radius:8px;padding:10px 12px}
+.ev{font-family:var(--f-mono);font-size:.78rem}
+.ev.ok{color:var(--ok)} .ev.w{color:var(--warn)} .ev.q{color:var(--risk)}
+
+/* compact tier-2 */
+.idea.compact{gap:10px}
+.idea.compact .grid2{grid-template-columns:repeat(3,1fr)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.93rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.avoid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.avoid div{border-left:3px solid var(--risk);padding:4px 0 4px 12px;display:grid;gap:2px}
+.avoid b{font-weight:600}
+.avoid span{color:var(--muted);font-size:.9rem}
+
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.88rem;color:var(--muted)}
+.note{background:var(--warn-soft);border-radius:10px;padding:16px 18px;display:grid;gap:8px;font-size:.93rem}
+.note ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
+.empty{color:var(--muted);font-size:.95rem;padding:12px 0}
+
+@media (max-width:720px){
+  .grid2,.idea.compact .grid2{grid-template-columns:1fr}
+  .idea-head{grid-template-columns:auto 1fr}
+  .conv{grid-column:1/-1;justify-items:start;text-align:left}
+}
+@media (prefers-reduced-motion:no-preference){.chip{transition:background .15s,color .15s}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Ноябрь 2026 · сводка трёх исследований</div>
+  <h1>Какой бизнес открывать в 2027 году</h1>
+  <p class="lede">Сведены три независимых исследования: мировой венчурный рынок (TechCrunch, Crunchbase, PitchBook, тезисы фондов), российский рынок (Rusbase, vc.ru, РБК, ЦБ, Dsight) и прогнозы экономистов (МВФ, ОЭСР, Всемирный банк, Goldman Sachs, McKinsey). Объём вложений не ограничивался. Выше в рейтинге стоят идеи, к которым пришли сразу несколько исследований и которые реально запустить из России или СНГ.</p>
+  <div class="legend">
+    <span><span class="ev ok">✅</span> подтверждено первоисточником</span>
+    <span><span class="ev w">⚠️</span> оценка или вторичный источник</span>
+    <span><span class="ev q">❓</span> не проверено</span>
+  </div>
+</header>
+
+<section aria-labelledby="ctx">
+  <div class="sec-head">
+    <div class="eyebrow">Условия игры</div>
+    <h2 id="ctx">Каким будет 2027 год</h2>
+  </div>
+  <div class="facts">
+    <div class="fact"><div class="v">12,5–13,5%</div><div class="k">средняя ключевая ставка ЦБ в 2027 году (сейчас 14%). Деньги дорогие, окупаемость важнее роста</div><div class="src">ЦБ РФ, октябрь 2026 · ⚠️</div></div>
+    <div class="fact"><div class="v">≈1,4%</div><div class="k">рост ВВП России в 2027 году; мир — около 3%</div><div class="src">ЦБ, Минэк; МВФ, ОЭСР · ⚠️</div></div>
+    <div class="fact"><div class="v">1,5 → 3,1 млн</div><div class="k">нехватка работников в России сейчас и к 2030 году, безработица 2,2%</div><div class="src">оценки ЦМАКП, Минтруда в пересказе СМИ · ⚠️</div></div>
+    <div class="fact"><div class="v">НДС 22%</div><div class="k">порог для упрощёнки снижается: 20 млн ₽ в 2026, 15 млн в 2027, 10 млн в 2028</div><div class="src">НК РФ, поправки 2025 · ⚠️</div></div>
+    <div class="fact"><div class="v">−62%</div><div class="k">венчурный рынок РФ в I полугодии 2026 ($29 млн). Выход — продажа стратегу, а не IPO</div><div class="src">Dsight · ⚠️</div></div>
+    <div class="fact"><div class="v">18–22%</div><div class="k">доля компаний США, которые реально используют ИИ, при росте корпоративных трат на ИИ в 5,4 раза</div><div class="src">Census BTOS; Menlo Ventures · ⚠️</div></div>
+  </div>
+  <div class="thesis">
+    <strong>Три вывода, на которых держится рейтинг</strong>
+    <ul>
+      <li><b>Продавать работу, а не софт.</b> Крупные фонды (Sequoia, General Catalyst, Thrive) вкладываются в компании, которые выполняют работу с помощью ИИ. Рынок услуг около $10 трлн, рынок софта около $650 млрд ⚠️.</li>
+      <li><b>Узкое место — внедрение и физический мир.</b> Деньги на ИИ есть, а людей, которые встроят его в бизнес, роботов, энергии и оборудования не хватает.</li>
+      <li><b>В России выигрывают B2B-модели с быстрой окупаемостью,</b> которые заменяют дефицитных людей или отвечают на обязательные требования закона.</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="pick">
+  <div class="pick">
+    <div class="eyebrow">Если выбирать одно</div>
+    <h2 id="pick">ИИ-бухгалтерия для бизнеса, который переходит на НДС</h2>
+    <p>Это пересечение идей №1 и №6. Спрос задаёт закон: каждый январь десятки тысяч компаний на упрощёнке становятся плательщиками НДС. Бухгалтеров не хватает. Мировые фонды уже доказали модель «покупаем сервисные фирмы и переводим их на ИИ».</p>
+    <ol>
+      <li>Старт: сервис бухгалтерии и НДС для продавцов маркетплейсов на ИИ-агентах (интеграция с 1С, ЭДО, отчётами Wildberries и Ozon). Цена — абонентская плата за результат.</li>
+      <li>Рост: покупка небольших бухгалтерских фирм и 1С-франчайзи, у которых стареют владельцы. Их клиентов переводят на тот же стек, и маржа растёт.</li>
+      <li>Масштаб: Казахстан и Узбекистан, где тот же язык, похожий учёт и мало конкурентов.</li>
+    </ol>
+    <p class="ev w">Запасной вариант с другой логикой: №2, роботизация в аренду. Нужно больше капитала, но спрос растёт из-за нехватки рабочих рук, а не из-за закона.</p>
+  </div>
+</section>
+
+<section aria-labelledby="t1">
+  <div class="sec-head">
+    <div class="eyebrow">Первый эшелон</div>
+    <h2 id="t1">Сильнейшие идеи: к ним пришли несколько исследований</h2>
+    <p>Точки показывают, сколько из трёх исследований независимо назвали идею. Капитал указан для заметного входа, а не для минимального эксперимента.</p>
+  </div>
+  <div class="filter" role="group" aria-label="Где запускать">
+    <span>Где запускать:</span>
+    <button class="chip" id="f-all" data-f="all" aria-pressed="true">Все</button>
+    <button class="chip" id="f-ru" data-f="ru" aria-pressed="false">Россия</button>
+    <button class="chip" id="f-cis" data-f="cis" aria-pressed="false">СНГ</button>
+    <button class="chip" id="f-gl" data-f="gl" aria-pressed="false">Глобально</button>
+  </div>
+
+  <div class="ideas" id="tier1">
+
+    <article class="idea" data-m="ru cis gl">
+      <div class="idea-head">
+        <div class="rank">01</div>
+        <div><h3>ИИ-сервисная компания: «цифровые сотрудники» и покупка сервисных фирм</h3>
+          <p class="sum">ИИ-агенты, которые целиком закрывают функцию бэк-офиса: первичку и сверки в 1С, закупки, контакт-центр, претензии, кадры. Оплата за обработанную операцию. Рост — через покупку бухгалтерских, BPO-компаний и колл-центров и их перевод на ИИ.</p></div>
+        <div class="conv"><div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i></div><small>3 из 3 исследований</small></div>
+      </div>
+      <div class="tags"><span class="tag cap">150–400 млн ₽ на продукт · $20–100 млн на покупки</span><span class="tag">Россия</span><span class="tag">СНГ</span><span class="tag">Глобально через структуру в ЕС</span></div>
+      <div class="grid2">
+        <div><div class="lbl">Почему сейчас</div><ul>
+          <li>Нехватка работников 1,5 млн, зарплаты растут на ~9,5% при росте экономики ~1% <span class="ev w">⚠️</span></li>
+          <li>Рынок генеративного ИИ в РФ: 13 → 58 млрд ₽ (2024 → 2026) <span class="ev w">⚠️</span></li>
+          <li>Thrive Holdings привлёк $2 млрд при оценке $12 млрд под эту модель, General Catalyst выделил $1,5 млрд <span class="ev ok">✅</span></li>
+        </ul></div>
+        <div><div class="lbl">Как войти и отличиться</div><ul>
+          <li>1–2 отрасли (дистрибуция, логистика, производство, медицина)</li>
+          <li>Глубокие интеграции с 1С, Диадоком, СБИС, маркетплейсами</li>
+          <li>Установка внутри контура клиента для банков и КИИ</li>
+        </ul></div>
+        <div><div class="lbl">Конкуренты</div><p>Сбер (GigaChat), Яндекс, MWS AI, Just AI, интеграторы 1С; в мире — Thrive, Long Lake, Accenture.</p></div>
+        <div class="risk"><div class="lbl">Главные риски</div><p>Сбер и Яндекс встроят базовые функции бесплатно. Ответственность за ошибки ИИ. Закон об ИИ, ожидаемый с 01.09.2027 <span class="ev q">❓</span>. Доступ к GPU под санкциями.</p></div>
+      </div>
+    </article>
+
+    <article class="idea" data-m="ru cis">
+      <div class="idea-head">
+        <div class="rank">02</div>
+        <div><h3>Роботизация в аренду (RaaS) для производств и складов</h3>
+          <p class="sum">Робот или типовая ячейка (паллетизация, сварка, упаковка, сортировка) в аренду с оплатой за час или единицу продукции; сервис и удалённый мониторинг включены. Оборудование китайское, интеграция и ПО свои.</p></div>
+        <div class="conv"><div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i></div><small>3 из 3 исследований</small></div>
+      </div>
+      <div class="tags"><span class="tag cap">0,5–3 млрд ₽ с лизингом</span><span class="tag">Россия</span><span class="tag">СНГ</span></div>
+      <div class="grid2">
+        <div><div class="lbl">Почему сейчас</div><ul>
+          <li>России нужно ~16 тыс. роботов в год, в 2025 прибавилось ~2 тыс. <span class="ev w">⚠️</span></li>
+          <li>Федпроект по робототехнике — 88,9 млрд ₽ до 2027 года <span class="ev w">⚠️</span></li>
+          <li>Венчур в робототехнику в мире: $9,9 млрд в III кв. 2026 против $4,3 млрд годом раньше <span class="ev ok">✅</span></li>
+        </ul></div>
+        <div><div class="lbl">Как войти и отличиться</div><ul>
+          <li>Стандартные ячейки с окупаемостью меньше 24 месяцев для среднего бизнеса: пищепром, стройматериалы, упаковка</li>
+          <li>Продажа в паре с банком, лизинг и займы ФРП</li>
+        </ul></div>
+        <div><div class="lbl">Конкуренты</div><p>«Промобот», ARL, интеграторы (Robowizard и др.), Сбер; дилеры китайских Efort и Estun.</p></div>
+        <div class="risk"><div class="lbl">Главные риски</div><p>Дорогое финансирование парка при ставке 13–14%. Зависимость от поставок из Китая и вторичные санкции на платежи. Заводы режут капвложения.</p></div>
+      </div>
+    </article>
+
+    <article class="idea" data-m="ru cis">
+      <div class="idea-head">
+        <div class="rank">03</div>
+        <div><h3>Суверенный ИИ: модели, которые принадлежат компании</h3>
+          <p class="sum">Дообучение открытых моделей на данных клиента, установка внутри его контура, тесты качества, обновления и комплаенс. Клиенты — банки, промышленность, медицина, госсектор, где данные нельзя отдавать наружу.</p></div>
+        <div class="conv"><div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></div><small>2 из 3 исследований</small></div>
+      </div>
+      <div class="tags"><span class="tag cap">$3–10 млн</span><span class="tag">Россия</span><span class="tag">Центральная Азия, Закавказье, Залив</span></div>
+      <div class="grid2">
+        <div><div class="lbl">Почему сейчас</div><ul>
+          <li>69% корпоративных трат на ИИ в мире уходят трём вендорам; компании хотят снизить зависимость <span class="ev ok">✅</span></li>
+          <li>Перевод значимых объектов КИИ в РФ на отечественное ПО — с 2028 года <span class="ev w">⚠️</span></li>
+          <li>EU AI Act: правила для систем высокого риска с 02.12.2027 <span class="ev ok">✅</span></li>
+        </ul></div>
+        <div><div class="lbl">Как войти и отличиться</div><ul>
+          <li>Отраслевые пакеты «под ключ», например «банк» или «клиника»</li>
+          <li>Фиксированная цена и собственное железо для инференса</li>
+        </ul></div>
+        <div><div class="lbl">Конкуренты</div><p>Сбер, Яндекс, MWS AI; в мире — Mistral, Cohere, Databricks, крупные интеграторы.</p></div>
+        <div class="risk"><div class="lbl">Главные риски</div><p>Сползание в низкомаржинальные проектные услуги. Открытые модели всё проще развернуть самому.</p></div>
+      </div>
+    </article>
+
+    <article class="idea" data-m="ru cis gl">
+      <div class="idea-head">
+        <div class="rank">04</div>
+        <div><h3>Медицина с повторными визитами: узкие клиники и метаболическое здоровье</h3>
+          <p class="sum">Два варианта. Первый — региональная сеть клиник одного профиля (стоматология, ЭКО, реабилитация, офтальмология, гериатрия), которая растёт покупкой местных клиник. Второй — сопровождение пациентов на препаратах для снижения веса (GLP-1): врач, питание, силовые программы, удержание веса после отмены.</p></div>
+        <div class="conv"><div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></div><small>2 из 3 исследований</small></div>
+      </div>
+      <div class="tags"><span class="tag cap">1–5 млрд ₽ на сеть · $20–200 млн на платформу</span><span class="tag">Россия</span><span class="tag">СНГ</span><span class="tag">Индия, Бразилия</span></div>
+      <div class="grid2">
+        <div><div class="lbl">Почему сейчас</div><ul>
+          <li>Платная медицина РФ: 1,78–1,9 трлн ₽, рост +17,7%, медицинская инфляция 14,4% <span class="ev w">⚠️</span></li>
+          <li>2025 — рекордный год по сделкам M&amp;A в медицине; мелкие клиники под давлением ставки дешевеют <span class="ev w">⚠️</span></li>
+          <li>Патент семаглутида истёк в 2026 году в Индии, Бразилии и Канаде, в России — принудительное лицензирование; рынок GLP-1 — $190 млрд к 2035 году <span class="ev w">⚠️</span></li>
+        </ul></div>
+        <div><div class="lbl">Как войти и отличиться</div><ul>
+          <li>Один профиль и 3–5 регионов, где слабы федеральные сети</li>
+          <li>Единый стандарт качества, телемедицина для повторных визитов, контракты ДМС</li>
+          <li>Выход — продажа федеральной сети</li>
+        </ul></div>
+        <div><div class="lbl">Конкуренты</div><p>«Медси», «Мать и дитя», СМ-Клиника, DentalPro, «Инвитро»; в мире — Hims &amp; Hers, Ro, Noom.</p></div>
+        <div class="risk"><div class="lbl">Главные риски</div><p>Нехватка врачей. Лицензии и проверки. Долговое финансирование покупок при высокой ставке. Ограничения на рекламу рецептурных препаратов.</p></div>
+      </div>
+    </article>
+
+    <article class="idea" data-m="ru cis gl">
+      <div class="idea-head">
+        <div class="rank">05</div>
+        <div><h3>Уход за пожилыми на дому с технологиями: одна сиделка на 2–3 клиента больше</h3>
+          <p class="sum">Оператор домашнего ухода и дневных центров с датчиками падений, контролем приёма лекарств, ИИ-маршрутизацией визитов и приложением для родственников. Доход — от семей, страховщиков и госзаказа в системе долговременного ухода.</p></div>
+        <div class="conv"><div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></div><small>2 из 3 исследований</small></div>
+      </div>
+      <div class="tags"><span class="tag cap">100–500 млн ₽ на 5–10 объектов</span><span class="tag">Россия</span><span class="tag">СНГ</span></div>
+      <div class="grid2">
+        <div><div class="lbl">Почему сейчас</div><ul>
+          <li>Платные соцуслуги в РФ: 54,5 млрд ₽, +14,8% (2024) <span class="ev w">⚠️</span></li>
+          <li>Рынок во многом теневой, в 2025 больше 4 тыс. нарушений; регулирование ужесточается, и «серые» игроки уйдут <span class="ev w">⚠️</span></li>
+          <li>Мировой рынок ухода за пожилыми около $1,1 трлн; расходы людей 60+ — $15 трлн к 2030 году <span class="ev w">⚠️</span></li>
+        </ul></div>
+        <div><div class="lbl">Как войти и отличиться</div><ul>
+          <li>Бренд доверия: прозрачность для детей клиентов, лицензия, своя академия сиделок</li>
+          <li>Начать с одного города, затем покупать местных операторов или франшиза</li>
+        </ul></div>
+        <div><div class="lbl">Конкуренты</div><p>«Опека», «Пансионаты Забота», множество мелких патронажных служб; в мире — Home Instead, Honor.</p></div>
+        <div class="risk"><div class="lbl">Главные риски</div><p>Ограниченная платёжеспособность массового клиента. Текучка персонала. Репутационные инциденты.</p></div>
+      </div>
+    </article>
+    <p class="empty" id="empty1" hidden>В первом эшелоне нет идей для этого рынка. Смотрите второй эшелон ниже.</p>
+  </div>
+</section>
+
+<section aria-labelledby="t2">
+  <div class="sec-head">
+    <div class="eyebrow">Второй эшелон</div>
+    <h2 id="t2">Сильные идеи из одного исследования</h2>
+    <p>У каждой есть данные и окно возможностей, но их назвало только одно исследование. Фильтр «Где запускать» применяется и здесь.</p>
+  </div>
+  <div class="ideas" id="tier2">
+
+    <article class="idea compact" data-m="ru">
+      <div class="idea-head"><div class="rank">06</div><div><h3>Налоговый автопилот для бизнеса, который переходит на НДС</h3><p class="sum">Выбор режима (5–7% или 22%), учёт входящего НДС, сверка с отчётами Wildberries, Ozon и Яндекс Маркета, ЭДО, ИИ-бухгалтер.</p></div><div class="conv"><div class="dots"><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div><small>Россия</small></div></div>
+      <div class="grid2">
+        <div><div class="lbl">Данные</div><p>832 тыс. продавцов на маркетплейсах, 77% на упрощёнке; порог НДС 15 млн ₽ в 2027 году <span class="ev w">⚠️</span></p></div>
+        <div><div class="lbl">Капитал</div><p class="mono">50–200 млн ₽</p></div>
+        <div><div class="lbl">Риск</div><p>Банки и Контур дадут похожее бесплатно; ФНС борется с дроблением бизнеса.</p></div>
+      </div>
+    </article>
+
+    <article class="idea compact" data-m="cis gl">
+      <div class="idea-head"><div class="rank">07</div><div><h3>Голосовой ИИ-администратор для малого бизнеса на неанглийских рынках</h3><p class="sum">Отвечает на звонки, записывает клиентов, берёт предоплату для клиник, автосервисов и салонов. Рынки: СНГ, Турция, Залив, Восточная Европа.</p></div><div class="conv"><div class="dots"><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div><small>СНГ · глобально</small></div></div>
+      <div class="grid2">
+        <div><div class="lbl">Данные</div><p>Avoca оценена около $1 млрд <span class="ev w">⚠️</span>; 46% малого бизнеса США уже используют ИИ <span class="ev ok">✅</span>; лидеры работают почти только на английском.</p></div>
+        <div><div class="lbl">Капитал</div><p class="mono">$1–3 млн</p></div>
+        <div><div class="lbl">Риск</div><p>Высокий отток малого бизнеса; большие CRM встроят функцию сами.</p></div>
+      </div>
+    </article>
+
+    <article class="idea compact" data-m="gl">
+      <div class="idea-head"><div class="rank">08</div><div><h3>Экспертные данные и среды для обучения ИИ</h3><p class="sum">Сеть узких специалистов (инженеры, математики, врачи, носители языков СНГ) создаёт задачи и тесты для ИИ-лабораторий. Дальше — продажа готовых сред по подписке.</p></div><div class="conv"><div class="dots"><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div><small>глобально</small></div></div>
+      <div class="grid2">
+        <div><div class="lbl">Данные</div><p>Mercor: оборот в годовом выражении $2 млрд, оценка $20 млрд <span class="ev w">⚠️</span></p></div>
+        <div><div class="lbl">Капитал</div><p class="mono">$2–5 млн</p></div>
+        <div><div class="lbl">Риск</div><p>Юрлицо и платежи только вне РФ; зависимость от 3–5 покупателей; переход лабораторий на синтетические данные.</p></div>
+      </div>
+    </article>
+
+    <article class="idea compact" data-m="cis ru">
+      <div class="idea-head"><div class="rank">09</div><div><h3>Мост в Узбекистан: e-commerce-инфраструктура и B2B-софт</h3><p class="sum">Фулфилмент, сертификация и финансирование оборотки для узбекских продавцов на Wildberries и Ozon. Плюс локализованный учёт, CRM и ИИ-агенты для Узбекистана и Казахстана.</p></div><div class="conv"><div class="dots"><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div><small>СНГ</small></div></div>
+      <div class="grid2">
+        <div><div class="lbl">Данные</div><p>ВВП Узбекистана +8,5% в I полугодии 2026; онлайн-продажи ×1,5 при доле 4,6% розницы; узбекские продавцы на WB: $1,4 млрд → больше $2 млрд <span class="ev w">⚠️</span></p></div>
+        <div><div class="lbl">Капитал</div><p class="mono">100–500 млн ₽</p></div>
+        <div><div class="lbl">Риск</div><p>Вторичные санкции против банков Центральной Азии; маркетплейсы строят инфраструктуру сами.</p></div>
+      </div>
+    </article>
+
+    <article class="idea compact" data-m="ru">
+      <div class="idea-head"><div class="rank">10</div><div><h3>Промышленное ПО второй волны</h3><p class="sum">Отраслевые САПР, PLM, MES и ТОиР вместо Autodesk, Siemens и Dassault; миграция с оставшихся инсталляций SAP.</p></div><div class="conv"><div class="dots"><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div><small>Россия</small></div></div>
+      <div class="grid2">
+        <div><div class="lbl">Данные</div><p>Рынок ПО 808 млрд ₽ (+21%), но прибыль разработчиков −34%: команды можно купить дешево. Промтех — один из немногих растущих венчурных секторов <span class="ev w">⚠️</span></p></div>
+        <div><div class="lbl">Капитал</div><p class="mono">0,5–2 млрд ₽, 3–5 лет</p></div>
+        <div><div class="lbl">Риск</div><p>Долгая разработка; зависимость от госзаказа; перенос сроков КИИ.</p></div>
+      </div>
+    </article>
+
+    <article class="idea compact" data-m="ru cis">
+      <div class="idea-head"><div class="rank">11</div><div><h3>Энергия и сетевое оборудование для дата-центров и промышленности</h3><p class="sum">Локальная генерация и накопители по долгосрочному контракту, ремонт и производство трансформаторов и распределительных устройств.</p></div><div class="conv"><div class="dots"><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div><small>Россия · СНГ</small></div></div>
+      <div class="grid2">
+        <div><div class="lbl">Данные</div><p>Спрос ЦОД на электроэнергию: 415 → 945 ТВт·ч к 2030 году (IEA) <span class="ev ok">✅</span>; трансформатор ждут от 128 недель до 4 лет, цены +80% за 5 лет <span class="ev w">⚠️</span></p></div>
+        <div><div class="lbl">Капитал</div><p class="mono">от $100 млн</p></div>
+        <div><div class="lbl">Риск</div><p>Коррекция инвестиций в ИИ; дефицит оборудования может закрыться к 2028 году.</p></div>
+      </div>
+    </article>
+
+    <article class="idea compact" data-m="ru gl">
+      <div class="idea-head"><div class="rank">12</div><div><h3>ИИ-агенты для страхования</h3><p class="sum">Приём заявок, обслуживание полисов и урегулирование простых убытков с оплатой за дело. В России — ДМС, ОСАГО, ипотечное страхование.</p></div><div class="conv"><div class="dots"><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div><small>Россия · глобально</small></div></div>
+      <div class="grid2">
+        <div><div class="lbl">Данные</div><p>Reserv: $100 млн годовой выручки за 4 года <span class="ev w">⚠️</span>; Corgi оценена в $2,6 млрд <span class="ev ok">✅</span>; страхование почти не тронуто ИИ-лабораториями.</p></div>
+        <div><div class="lbl">Капитал</div><p class="mono">$3–8 млн</p></div>
+        <div><div class="lbl">Риск</div><p>Длинный цикл продаж; ответственность за ошибочные решения.</p></div>
+      </div>
+    </article>
+    <p class="empty" id="empty2" hidden>Во втором эшелоне нет идей для этого рынка.</p>
+  </div>
+</section>
+
+<section aria-labelledby="hr">
+  <div class="sec-head">
+    <div class="eyebrow">Только с сильной юридической командой</div>
+    <h2 id="hr">Большой спрос, но высокий риск</h2>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Идея</th><th>Почему привлекательно</th><th>Почему опасно</th></tr></thead>
+    <tbody>
+      <tr><td>Крипто- и платёжная инфраструктура для внешней торговли после 282-ФЗ</td><td>Закон действует с 01.09.2026, крипта разрешена во внешней торговле; цифровой рубль обязателен для банков с 01.09.2027 <span class="ev w">⚠️</span></td><td>Самый высокий санкционный риск: вторичные санкции на партнёров, блокировки платежей</td></tr>
+      <tr><td>B2B-платежи на стейблкоинах в развивающихся коридорах</td><td>Около $400 млрд платежей в 2025, 60% — B2B; Mastercard покупает BVNK до $1,8 млрд <span class="ev ok">✅</span></td><td>Для команды из РФ эмитенты и банки-корреспонденты блокируют потоки; нужна чистая юрисдикция</td></tr>
+      <tr><td>Логистика и торговое финансирование на коридорах Китай — Центральная Азия — Залив — Индия</td><td>Торговля Россия–Индия — рекордные $68,7 млрд <span class="ev w">⚠️</span></td><td>Инвестируемо только при строгом соблюдении санкционных режимов всех юрисдикций</td></tr>
+      <tr><td>Покупка брендов у уходящих продавцов маркетплейсов</td><td>Приток новых продавцов −24…−27%, рынок консолидируется <span class="ev w">⚠️</span></td><td>Площадки меняют комиссии и правила; возможен НДС для всех продавцов</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="no">
+  <div class="sec-head">
+    <div class="eyebrow">Чего не делать в 2027 году</div>
+    <h2 id="no">Перегретые и падающие рынки</h2>
+  </div>
+  <div class="avoid">
+    <div><b>Новые рестораны</b><span>28 тыс. закрытий за 9 месяцев 2026 года, посещаемость −6…−10% ⚠️</span></div>
+    <div><b>Массовый внутренний туризм</b><span>Бронирования −5…−6%, цены в Сочи −15% ⚠️</span></div>
+    <div><b>Жилой девелопмент</b><span>Продажи новостроек в Москве по ДДУ около −29% ⚠️</span></div>
+    <div><b>Потребительские стартапы на венчурные деньги</b><span>Венчур РФ −62% за полгода, выходов почти нет ⚠️</span></div>
+    <div><b>ИИ-компаньоны</b><span>Около $120 млн трат на всю категорию в 2025 году и жёсткое регулирование ⚠️</span></div>
+    <div><b>Универсальные ИИ-помощники</b><span>Помощники для врачей и программистов, голосовая инфраструктура: рынок поделён, Epic и лаборатории выходят сами</span></div>
+    <div><b>Гуманоидные роботы без выручки</b><span>Оценки до ×467 к выручке, это зона пузыря ⚠️</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="lim">
+  <div class="note">
+    <b id="lim">Насколько можно доверять цифрам</b>
+    <ul>
+      <li>Сайты первоисточников (ЦБ, МВФ, ОЭСР, Crunchbase, McKinsey, Сбер) в этой сессии не открылись. Цифры взяты из поисковой выдачи и сверены между несколькими пересказами, поэтому большинство помечено ⚠️.</li>
+      <li>Лимит поиска закончился раньше, чем исследования успели проверить онлайн-образование, дарксторы, логистику с Китаем, Армению, Грузию и Кыргызстан, а также полный список трендов Gartner на 2027 год.</li>
+      <li>Годовые прогнозы Goldman Sachs, Morgan Stanley и JPMorgan на 2027 год ещё не вышли; использованы их промежуточные оценки за май–октябрь 2026 года.</li>
+      <li>Рейтинг — аналитическая интерпретация, а не инвестиционная рекомендация. Перед решением цифры по выбранной идее нужно перепроверить по первоисточникам.</li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  function apply(f){
+    chips.forEach(function(c){c.setAttribute('aria-pressed',String(c.dataset.f===f));});
+    [['tier1','empty1'],['tier2','empty2']].forEach(function(p){
+      var cards=[].slice.call(document.querySelectorAll('#'+p[0]+' .idea')),shown=0;
+      cards.forEach(function(c){var ok=f==='all'||c.dataset.m.split(' ').indexOf(f)>-1;c.hidden=!ok;if(ok)shown++;});
+      document.getElementById(p[1]).hidden=shown>0;
+    });
+    try{localStorage.setItem('biz2027-filter',f);}catch(e){}
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){apply(c.dataset.f);});});
+  var saved='all';try{saved=localStorage.getItem('biz2027-filter')||'all';}catch(e){}
+  if(!chips.some(function(c){return c.dataset.f===saved;}))saved='all';
+  apply(saved);
+})();
+</script>
